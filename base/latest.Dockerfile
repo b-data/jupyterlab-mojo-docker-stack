@@ -8,12 +8,12 @@ ARG CUDA_IMAGE_FLAVOR
 
 ARG NB_USER=jovyan
 ARG NB_UID=1000
-ARG JUPYTERHUB_VERSION=6.1.1
-ARG JUPYTERLAB_VERSION=4.6.4
+ARG JUPYTERHUB_VERSION=6.2.0
+ARG JUPYTERLAB_VERSION=4.6.7
 ARG CODE_BUILTIN_EXTENSIONS_DIR=/opt/code-server/lib/vscode/extensions
-ARG CODE_SERVER_VERSION=4.143.1
-ARG NEOVIM_VERSION=0.12.6
-ARG GIT_VERSION=2.56.0
+ARG CODE_SERVER_VERSION=4.146.0
+ARG NEOVIM_VERSION=0.13.0
+ARG GIT_VERSION=2.56.1
 ARG GIT_LFS_VERSION=3.8.1
 ARG PANDOC_VERSION=3.10
 
@@ -373,13 +373,7 @@ RUN cd /tmp \
     /opt/modular/bin/mblack \
   ## Fix permissions
   && chown -R root:${NB_GID} ${MODULAR_HOME} \
-  && chmod -R g+w ${MODULAR_HOME} \
-  && if [ "${INSTALL_MAX}" = "1" ] || [ "${INSTALL_MAX}" = "true" ]; then \
-    chown -R root:${NB_GID} \
-      /usr/local/lib/python${PYTHON_VERSION%.*}/site-packages/max; \
-    chmod -R g+w \
-      /usr/local/lib/python${PYTHON_VERSION%.*}/site-packages/max; \
-  fi
+  && chmod -R g+w ${MODULAR_HOME}
 
 ## Install the Mojo kernel for Jupyter
 RUN mkdir -p /usr/local/share/jupyter/kernels \
