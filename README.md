@@ -139,7 +139,7 @@ latest:
 ```shell
 cd base
 docker build \
-  --build-arg MOJO_VERSION=1.2.0 \
+  --build-arg MOJO_VERSION=1.3.0 \
   --build-arg PYTHON_VERSION=3.14.11 \
   -t jupyterlab/mojo/base \
   -f latest.Dockerfile .

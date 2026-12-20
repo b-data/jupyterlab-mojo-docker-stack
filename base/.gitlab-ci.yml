@@ -1,8 +1,8 @@
 variables:
-  MAX_VERSION: "26.7.0"
-  MOJO_VERSION: "1.2.0"
+  MAX_VERSION: "26.8.0"
+  MOJO_VERSION: "1.3.0"
   PYTHON_VERSION: "3.14.11"
-  TAG_VERSION_MAJ_MIN: "true"
+  TAG_VERSION_MAJ_MIN: "false"
   TAG_VERSION_MAJ: "false"
 
 workflow:
